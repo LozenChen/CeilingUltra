@@ -201,9 +201,9 @@ public static class CeilingTechMechanism {
             // there's no speed check coz:
             // it's easier to be on ground than on ceiling due to gravity
             // due to nature of a corner, it's hard to corner slip and wall refill at same time if there's a speed check
-            PlayerOnCeiling = player.OnCeiling();
-            PlayerOnLeftWall = player.CanStand(-Vector2.UnitX);
-            PlayerOnRightWall = player.CanStand(Vector2.UnitX);
+            orig_ceil = PlayerOnCeiling = player.OnCeiling();
+            orig_left = PlayerOnLeftWall = player.CanStand(-Vector2.UnitX);
+            orig_right = PlayerOnRightWall = player.CanStand(Vector2.UnitX);
 
             CheckCeilingRefill = CeilingRefillDash && PlayerOnCeiling;
             CheckLeftRefill = WallRefillDash && PlayerOnLeftWall;
@@ -232,7 +232,7 @@ public static class CeilingTechMechanism {
                         break;
                     }
                     case CollisionDirections.Left: {
-                        if (!PlayerOnCeiling) {
+                        if (!PlayerOnLeftWall) {
                             getNewValue = PlayerOnLeftWall = player.CanStand(-Vector2.UnitX, hitLastFrame, hitLastPosition);
                             if (!hitSuppressDashRefill) {
                                 CheckLeftRefill = WallRefillDash && PlayerOnLeftWall;
@@ -852,7 +852,7 @@ public static class CeilingTechMechanism {
         player.wallSlideTimer = 1.2f;
         player.wallBoostTimer = 0f;
         player.Speed.X += 40f * (float)player.moveX;
-        bool downPressed = checkDownPress && CelesteInput.MoveY > 0;
+        bool downPressed = checkDownPress && InputUtils.MoveY > 0;
         if (downPressed) {
             NextMaxFall = 320f;
             player.Speed.Y = +280f;

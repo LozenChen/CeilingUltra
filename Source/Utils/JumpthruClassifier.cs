@@ -20,12 +20,8 @@ internal static class JumpthruClassifier {
         results.AddRange(level.Tracker.GetEntities<JumpThru>());
 
         foreach (Type type in JumpThruIsNotJumpThruTypes) {
-            if (level.Tracker.Entities.TryGetValue(type, out List<Entity> otherJumpthrus)) {
+            if (level.Tracker.GetEntitiesTrackIfNeeded(type) is List<Entity> otherJumpthrus && otherJumpthrus.IsNotNullOrEmpty()) {
                 results.AddRange(otherJumpthrus);
-            }
-            else {
-                LevelExtensions.AddToTracker(type);
-                level.Tracker.Entities.Add(type, new List<Entity>());
             }
         }
 

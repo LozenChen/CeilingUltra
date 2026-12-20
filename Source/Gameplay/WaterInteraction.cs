@@ -24,7 +24,7 @@ internal static class WaterInteraction {
     public const int AirSearchDistance_StDash = 20; // how much deep can player be inside water
 
     internal static bool TryCeilingJumpOutOfWater(Player player) {
-        if (CanWaterBottomSurfaceJump && CelesteInput.MoveY > 0f && FindSafeWaterSurface(player, top: false, AirSearchDistance_StSwim) is not null) {
+        if (CanWaterBottomSurfaceJump && InputUtils.MoveY > 0f && FindSafeWaterSurface(player, top: false, AirSearchDistance_StSwim) is not null) {
             player.CeilingJump(particles: true, playSfx: true, checkDownPress: false);
             return true;
         }

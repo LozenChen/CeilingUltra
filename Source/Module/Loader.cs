@@ -4,7 +4,6 @@ namespace Celeste.Mod.CeilingUltra.Module;
 
 internal static class Loader {
     public static void Load() {
-        Reloading = GFX.Loaded;
         AttributeUtils.Invoke<LoadAttribute>();
     }
 
@@ -19,10 +18,6 @@ internal static class Loader {
         AttributeUtils.Invoke<InitializeAtFirstAttribute>();
         AttributeUtils.Invoke<InitializeAttribute>();
         CeilingUltraModule.Instance.SaveSettings();
-        if (Reloading) {
-            OnReload();
-            Reloading = false;
-        }
         foreach (HookData hookData in HookLogs.Keys) {
             if (HookLogs[hookData]) {
                 Logger.Log("CeilingUltra", $"{hookData.hook} hook {hookData.methodBase}");
@@ -43,15 +38,6 @@ internal static class Loader {
     public static void LoadContent() {
         AttributeUtils.Invoke<LoadContentAttribute>();
     }
-
-    public static void OnReload() {
-        Logger.Log("CeilingUltra", "Reloading!");
-        if (ModUtils.GetType("CelesteTAS", "TAS.EverestInterop.InfoHUD.InfoCustom") is { } type) {
-            type.InvokeMethod("CollectAllTypeInfo");
-        }
-    }
-
-    public static bool Reloading;
 
     public static Dictionary<HookData, bool> HookLogs = new();
 

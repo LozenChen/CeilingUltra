@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework.Input;
+
 namespace Celeste.Mod.CeilingUltra.Module;
 
 [SettingName("Ceiling Ultra")]

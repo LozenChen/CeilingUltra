@@ -1,4 +1,5 @@
-﻿using FMOD.Studio;
+﻿using Celeste.Mod.CeilingUltra.Utils;
+using FMOD.Studio;
 
 namespace Celeste.Mod.CeilingUltra.Module;
 

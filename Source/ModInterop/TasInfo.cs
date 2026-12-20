@@ -77,7 +77,12 @@ public static class TasInfo {
         }
     }
 
-    private static int ToCeilingFrames(this float seconds) {
-        return (int)Math.Ceiling(seconds / Engine.RawDeltaTime / Engine.TimeRateB);
+    private static int ToCeilingFrames(this float timer) {
+        if (timer <= 0f) {
+            return 0;
+        }
+
+        float frames = MathF.Ceiling(timer / Engine.DeltaTime);
+        return float.IsInfinity(frames) || float.IsNaN(frames) ? int.MaxValue : (int)frames;
     }
 }

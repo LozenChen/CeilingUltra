@@ -78,9 +78,9 @@ internal static class ModOptionsMenu {
 
 
             Add(new EaseInSubHeader("Water Surface Mechanisms".ToDialogText()) { HeightExtra = 30f });
-            Add(new EaseInOnOffExt("Real Wave Dash".ToDialogText(), ceilingUltraSetting.WaterWaveDashEnabled, LevelSettings.OverrideWaterWaveDashEnabled).Change(value => ceilingUltraSetting.WaterWaveDashEnabled = value));
-            Add(new EaseInOnOffExt("Water Ceiling Hyper".ToDialogText(), ceilingUltraSetting.WaterCeilingHyperEnabled, LevelSettings.OverrideWaterCeilingHyperEnabled).Change(value => ceilingUltraSetting.WaterCeilingHyperEnabled = value));
-            Add(new EaseInOnOffExt("Water Bottom Surface Jump".ToDialogText(), ceilingUltraSetting.WaterBottomSurfaceJumpEnabled, LevelSettings.OverrideWaterBottomSurfaceJumpEnabled).Change(value => ceilingUltraSetting.WaterBottomSurfaceJumpEnabled = value));
+            Add(new EaseInOnOffExt("Real Wave Dash".ToDialogText(), LevelSettings.WaterWaveDashEnabled, LevelSettings.OverrideWaterWaveDashEnabled).Change(value => ceilingUltraSetting.WaterWaveDashEnabled = value));
+            Add(new EaseInOnOffExt("Water Ceiling Hyper".ToDialogText(), LevelSettings.WaterCeilingHyperEnabled, LevelSettings.OverrideWaterCeilingHyperEnabled).Change(value => ceilingUltraSetting.WaterCeilingHyperEnabled = value));
+            Add(new EaseInOnOffExt("Water Bottom Surface Jump".ToDialogText(), LevelSettings.WaterBottomSurfaceJumpEnabled, LevelSettings.OverrideWaterBottomSurfaceJumpEnabled).Change(value => ceilingUltraSetting.WaterBottomSurfaceJumpEnabled = value));
 
 
             Add(new EaseInSubHeader("Ground Mechanisms".ToDialogText()) { HeightExtra = 30f });

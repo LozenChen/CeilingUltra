@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Monocle;
 
@@ -20,6 +20,8 @@ public class CeilingUltraPlaybackTutorial {
     private bool launched;
 
     private float launchedTimer;
+
+    private float launchedDelay;
 
     private int tag;
 
@@ -84,6 +86,9 @@ public class CeilingUltraPlaybackTutorial {
                 dashTrailTimer = 0.1f;
                 dashTrailCounter = 2;
                 CreateTrail();
+                launched = false;
+                launchedTimer = 0f;
+                launchedDelay = 0.15f;
             }
         }
         else {
@@ -97,6 +102,13 @@ public class CeilingUltraPlaybackTutorial {
                 if (dashTrailCounter > 0) {
                     dashTrailTimer = 0.1f;
                 }
+            }
+        }
+        if (launchedDelay > 0f) {
+            launchedDelay -= Engine.DeltaTime;
+            if (launchedDelay <= 0f) {
+                launched = true;
+                launchedTimer = 0f;
             }
         }
         if (launched) {

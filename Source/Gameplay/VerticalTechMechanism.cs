@@ -107,7 +107,7 @@ public static class VerticalTechMechanism {
         if (player.StateMachine.State != 0 && player.StateMachine.State != 1) {
             return;
         }
-        else if (CelesteInput.MoveY < 0 && UpwardWallJumpAcceleration) {
+        else if (InputUtils.MoveY < 0 && UpwardWallJumpAcceleration) {
             player.Speed.Y = Math.Min(-105f, origSpeedY + upperWallJumpIncrement);
             if (newLiftSpeedDir > 0) {
                 player.LiftSpeed = new Vector2(player.LiftSpeed.X, 0f);
@@ -117,7 +117,7 @@ public static class VerticalTechMechanism {
             player.varJumpSpeed = player.Speed.Y;
             player.varJumpTimer = Monocle.Calc.LerpClamp(0.2f, 0.1f, (player.Speed.Y - (-105f)) / (-325f - (-105f)));
         }
-        else if (CelesteInput.MoveY > 0 && DownwardWallJumpAcceleration) {
+        else if (InputUtils.MoveY > 0 && DownwardWallJumpAcceleration) {
             player.Speed.Y = Math.Max(40f, origSpeedY + downwardWallJumpIncrement);
             if (newLiftSpeedDir < 0) {
                 player.LiftSpeed = new Vector2(player.LiftSpeed.X, 0f);
@@ -590,7 +590,7 @@ public static class VerticalTechMechanism {
                 }
             }
 
-            int yDirection = Math.Sign(CelesteInput.MoveY);
+            int yDirection = InputUtils.MoveY;
             if (yDirection == 0) {
                 yDirection = -1;
             }
@@ -707,16 +707,16 @@ public static class VerticalTechMechanism {
         if (!(QoL_BufferVerticalUltra && VerticalUltraEnabled && wallJumpDir == -Math.Sign(player.Speed.X) && wallJumpDir == -Math.Sign(player.DashDir.X) && player.DashDir.Y != 0f)) {
             return false;
         }
-        if (CelesteInput.MoveY < 0 && UpwardWallJumpAcceleration && player.Speed.Y < bufferedUpwardVerticalUltraLowestSpeed) {
+        if (InputUtils.MoveY < 0 && UpwardWallJumpAcceleration && player.Speed.Y < bufferedUpwardVerticalUltraLowestSpeed) {
             // normally we will go into the upward-boosted-wall-jump branch
             // now we prevent this (if we are in high speed)
             return true;
         }
-        else if (CelesteInput.MoveY > 0 && DownwardWallJumpAcceleration && player.Speed.Y > bufferedDownwardVerticalUltraLowestSpeed) {
+        else if (InputUtils.MoveY > 0 && DownwardWallJumpAcceleration && player.Speed.Y > bufferedDownwardVerticalUltraLowestSpeed) {
             return true;
         }
 
-        return true;
+        return false;
     }
 
     private static bool QoL_PreventWallJump_StDash(Player player, int dir) {
